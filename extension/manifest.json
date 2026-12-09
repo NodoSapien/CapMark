@@ -1,15 +1,18 @@
 {
   "manifest_version": 3,
   "name": "CapMark Capture",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capture the current page and send it to CapMark as a proposal. Nothing is saved without your confirmation.",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "host_permissions": ["http://localhost:5173/*", "http://127.0.0.1:5173/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup.html", "default_title": "Send to CapMark" },
-  "content_scripts": [
-    {
-      "matches": ["http://localhost:5173/*"],
-      "js": ["bridge.js"],
-      "run_at": "document_idle"
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "commands": {
+    "capture": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Capture the current page into the CapMark queue"
     }
-  ]
+  }
 }

@@ -5,14 +5,22 @@
     <style>
       body { font: 14px system-ui, sans-serif; width: 300px; margin: 12px; }
       input, button { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px; }
-      #status { margin-top: 8px; color: #555; }
+      #status { margin-top: 8px; color: #555; min-height: 18px; }
+      .fila { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: #444; }
+      #cola { font-weight: 600; }
+      a { color: #4f46e5; text-decoration: none; }
     </style>
   </head>
   <body>
     <strong>CapMark</strong>
     <input id="titulo" placeholder="Title" />
     <button id="enviar">Send to CapMark</button>
+    <button id="abrir">Open CapMark</button>
     <div id="status"></div>
+    <div class="fila">
+      <span>Queued: <span id="cola">0</span></span>
+      <a href="#" id="opciones">Options</a>
+    </div>
     <script src="popup.js"></script>
   </body>
 </html>

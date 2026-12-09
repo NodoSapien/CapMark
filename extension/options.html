@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 14px system-ui, sans-serif; max-width: 420px; margin: 24px; }
+      label { display: block; margin-top: 12px; color: #333; }
+      input { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 6px; }
+      button { margin-top: 12px; padding: 6px 14px; }
+      #status { margin-top: 10px; color: #555; min-height: 18px; }
+      p { color: #666; }
+    </style>
+  </head>
+  <body>
+    <strong>CapMark Capture — Options</strong>
+    <p>The bridge is injected into this app origin so queued captures reach CapMark.</p>
+    <label for="origen">App origin</label>
+    <input id="origen" placeholder="http://localhost:5173" />
+    <button id="guardar">Save</button>
+    <div id="status"></div>
+    <script src="options.js"></script>
+  </body>
+</html>
